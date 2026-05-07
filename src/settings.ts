@@ -1,36 +1,54 @@
-import {App, PluginSettingTab, Setting} from "obsidian";
-import MyPlugin from "./main";
+import { DEFAULT_ANKI_CONNECT_URL, DEFAULT_SYNC_DELAY_MS } from "./constants";
 
-export interface MyPluginSettings {
-	mySetting: string;
+export interface FileDeckMapping {
+	id: string;
+	filePath: string;
+	deckName: string;
+	enabled: boolean;
 }
 
-export const DEFAULT_SETTINGS: MyPluginSettings = {
-	mySetting: 'default'
+export interface PluginSettings {
+	ankiConnectUrl: string;
+	syncDelayMs: number;
+	deleteMissingNotes: boolean;
+	mappings: FileDeckMapping[];
 }
 
-export class SampleSettingTab extends PluginSettingTab {
-	plugin: MyPlugin;
+export const DEFAULT_SETTINGS: PluginSettings = {
+	ankiConnectUrl: DEFAULT_ANKI_CONNECT_URL,
+	syncDelayMs: DEFAULT_SYNC_DELAY_MS,
+	deleteMissingNotes: true,
+	mappings: [],
+};
 
-	constructor(app: App, plugin: MyPlugin) {
-		super(app, plugin);
-		this.plugin = plugin;
+export function createMapping(partial?: Partial<FileDeckMapping>): FileDeckMapping {
+	return {
+		id: partial?.id ?? createId(),
+		filePath: partial?.filePath?.trim() ?? "",
+		deckName: partial?.deckName?.trim() ?? "",
+		enabled: partial?.enabled ?? true,
+	};
+}
+
+export function normalizeSettings(settings?: Partial<PluginSettings> | null): PluginSettings {
+	return {
+		ankiConnectUrl: settings?.ankiConnectUrl?.trim() || DEFAULT_ANKI_CONNECT_URL,
+		syncDelayMs: clampDelay(settings?.syncDelayMs),
+		deleteMissingNotes: settings?.deleteMissingNotes ?? true,
+		mappings: Array.isArray(settings?.mappings)
+			? settings.mappings.map((mapping) => createMapping(mapping))
+			: [],
+	};
+}
+
+function clampDelay(value: number | undefined): number {
+	if (typeof value !== "number" || Number.isNaN(value)) {
+		return DEFAULT_SYNC_DELAY_MS;
 	}
 
-	display(): void {
-		const {containerEl} = this;
+	return Math.max(0, Math.round(value));
+}
 
-		containerEl.empty();
-
-		new Setting(containerEl)
-			.setName('Settings #1')
-			.setDesc('It\'s a secret')
-			.addText(text => text
-				.setPlaceholder('Enter your secret')
-				.setValue(this.plugin.settings.mySetting)
-				.onChange(async (value) => {
-					this.plugin.settings.mySetting = value;
-					await this.plugin.saveSettings();
-				}));
-	}
+function createId(): string {
+	return `mapping-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }

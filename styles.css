@@ -1,8 +1,112 @@
-/*
+.anki-mcq-settings-panel {
+	display: grid;
+	gap: 1.5rem;
+	max-width: 960px;
+}
 
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
+.anki-mcq-settings-section {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 12px;
+	padding: 1rem;
+	background: var(--background-secondary);
+}
 
-If your plugin does not need CSS, delete this file.
+.anki-mcq-section-header {
+	display: flex;
+	gap: 1rem;
+	justify-content: space-between;
+	align-items: flex-start;
+}
 
-*/
+.anki-mcq-field {
+	display: grid;
+	gap: 0.5rem;
+	margin-top: 0.75rem;
+}
+
+.anki-mcq-field--small {
+	max-width: 240px;
+}
+
+.anki-mcq-field input,
+.anki-mcq-field select {
+	width: 100%;
+}
+
+.anki-mcq-inline-actions {
+	display: flex;
+	gap: 0.75rem;
+	align-items: center;
+	margin-top: 0.75rem;
+	flex-wrap: wrap;
+}
+
+.anki-mcq-toggle {
+	display: flex;
+	gap: 0.75rem;
+	align-items: flex-start;
+	margin-top: 0.9rem;
+}
+
+.anki-mcq-toggle--compact {
+	margin-top: 1.75rem;
+}
+
+.anki-mcq-mapping-list {
+	display: grid;
+	gap: 1rem;
+	margin-top: 1rem;
+}
+
+.anki-mcq-mapping-row {
+	display: grid;
+	grid-template-columns: minmax(220px, 1fr) minmax(220px, 1fr) auto auto;
+	gap: 1rem;
+	align-items: start;
+	padding: 1rem;
+	border-radius: 10px;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+}
+
+.anki-mcq-row-actions {
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+	margin-top: 1.75rem;
+	flex-wrap: wrap;
+}
+
+.anki-mcq-muted {
+	margin: 0.25rem 0 0;
+	color: var(--text-muted);
+}
+
+.anki-mcq-empty,
+.anki-mcq-status,
+.anki-mcq-error {
+	margin: 0;
+}
+
+.anki-mcq-status {
+	color: var(--text-accent);
+}
+
+.anki-mcq-error {
+	color: var(--text-error);
+}
+
+@media (max-width: 900px) {
+	.anki-mcq-mapping-row {
+		grid-template-columns: 1fr;
+	}
+
+	.anki-mcq-toggle--compact,
+	.anki-mcq-row-actions {
+		margin-top: 0;
+	}
+
+	.anki-mcq-section-header {
+		flex-direction: column;
+	}
+}
