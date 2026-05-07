@@ -1,9 +1,9 @@
 {
 	"id": "anki-multiple-choice-sync",
 	"name": "Anki Multiple Choice Sync",
-	"version": "1.0.0",
+	"version": "0.0.2",
 	"minAppVersion": "0.15.0",
 	"description": "Sync numbered multiple choice questions from mapped Obsidian files into Anki through AnkiConnect.",
 	"author": "Phil",
-	"isDesktopOnly": false
+	"isDesktopOnly": true
 }
